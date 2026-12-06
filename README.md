@@ -8,7 +8,7 @@ easyBodyPose allows you to easily use [ML5JS bodyPose](https://docs.ml5js.org/#/
 1. For the beginner you can use this just like detecting the mouse. In p5js you can use the mouse to control things by using the p5js system variables: `mouseX` and `mouseY`. With easyBodyPose you use the same style for any part of the body that bodyPose can detect. For instance `noseX` and `noseY`. See the full list of options below.
 2. You can access all the body parts using object notation in exactly the same style as the original library. This might be seen as a bit more advanced - but its what you might want to eventually learn anyway. So to get the nose position this way use `person.nose.x` and `person.nose.y`.
 
-This code does a few things to stop error if there no person is detected: All variables have been created already with pre-filled values for each body part and the keypoints. If you want to see how this is done open the `easyBodyPose.js` file.
+This code does a few things to stop errors if there is no person detected: All variables have been created already with pre-filled values for each body part and the keypoints. If you want to see how this is done open the `easyBodyPose.js` file.
 
 How to use this sketch:
 
@@ -25,6 +25,20 @@ circle(person.nose.x, person.nose.y, 10)
 </pre>
 
 ## Documentation
+
+### Starting BodyPose
+
+Call `startBodyPose()` in `setup()`:
+
+```js
+video = createCapture(VIDEO, { flipped: true });
+video.size(width, height);
+video.hide();
+
+startBodyPose(video, { flipped: true });
+```
+
+You can also call `startBodyPose()` with no video (it will turn on the webcam for you), pass in a `p5.Image`, or pass options like `{ flipped: true }` or a different model name (e.g. `"BlazePose"`).
 
 ### Full list of `X` and `Y` simple variables you can use:
 
@@ -87,9 +101,9 @@ right_shoulder
 right_wrist
 </pre>
 
-In addition the `person` object has a `confidence` value and a `box` value. `person.confidence` returns a value between `0` and `1` of how confident the model is that a person is in frame. `person.box` is an obect with `height`, `width`, `xMax`, `xMin`, `yMax` and `yMin` values.
+In addition the `person` object has a `confidence` value and a `box` value. `person.confidence` returns a value between `0` and `1` of how confident the model is that a person is in frame. `person.box` is an object with `height`, `width`, `xMax`, `xMin`, `yMax` and `yMin` values.
 
-Example of using confidence to only draw a circle if a person can be see on the camera:
+Example of using confidence to only draw a circle if a person can be seen on the camera:
 
 <pre>
  if (person.confidence > 0) {
@@ -107,7 +121,7 @@ Keypoints is an array of all the above body parts with the same values. This arr
 
 ## Can i use this like the original bodyPose `poses` object
 
-Yes! To access all poses as you would normally in BodyPose use the `poses` object. This is an array of all detected poses (people). [See the orgininal bodyPose documentation in order to understand this](https://docs.ml5js.org/#/reference/bodypose)
+Yes! To access all poses as you would normally in BodyPose use the `poses` object. This is an array of all detected poses (people). [See the original bodyPose documentation in order to understand this](https://docs.ml5js.org/#/reference/bodypose)
 
 ## 🚀 Why did you make this and how does it work?
 
@@ -115,7 +129,7 @@ EasyBodyPose was made because playing with body detection is fun, its a lovely w
 
 Using BodyPose or any machine learning detection code requires knowledge of arrays, objects, conditionals and loops. Without understanding these it is hard to get started and it is very easy to run into errors from undetected poses.
 
-What if we could access the nose, just like we access the mouse position. In p5js a lot of the complexity of many interactions is abstacted away, for instance mouseX gives us the mouse x position without setting up listeners, or worrying about why it works. EasyBodyPose aims to do just that.
+What if we could access the nose, just like we access the mouse position. In p5js a lot of the complexity of many interactions is abstracted away, for instance mouseX gives us the mouse x position without setting up listeners, or worrying about why it works. EasyBodyPose aims to do just that.
 
 _🥐 Why are there both simple variables and the person object?_
 
@@ -131,4 +145,4 @@ We wanted to add a tiny bit of styling - it looks horrible when the canvas is st
 
 Big improvements could be made, such as scaling the camera, detecting if its landscape or portrait and changing it accordingly, using the front or back camera (this can be done by changing the camera from `user` to `environment`).
 
-But this over complicates things for now - if you interested discuss in the [Discussions](https://github.com/amcc/easybodypose/discussions) area!
+But this over complicates things for now - if you're interested discuss in the [Discussions](https://github.com/amcc/easybodypose/discussions) area!

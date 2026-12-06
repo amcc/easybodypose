@@ -8,12 +8,12 @@ function setup() {
   createCanvas(640, 480);
 
   // turn on and use the webcam
-  video = createCapture(VIDEO);
+  video = createCapture(VIDEO, { flipped: true });
   video.size(width, height);
   video.hide();
 
   // start bodyPose and give it the webcam video as input
-  startBodyPose(video);
+  startBodyPose(video, { flipped: true });
 }
 
 function draw() {
@@ -22,6 +22,5 @@ function draw() {
   // optionally display the video
   image(video, 0, 0);
 
-  // track the nose once a person is detected, look at the instructions above for more.
   circle(noseX, noseY, 50);
 }
