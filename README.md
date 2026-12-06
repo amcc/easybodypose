@@ -14,15 +14,15 @@ How to use this sketch:
 
 1. The simple way:
 
-<pre>
-circle(noseX, noseY, 10)
-</pre>
+```js
+circle(noseX, noseY, 10);
+```
 
 2. The standard more feature rich way:
 
-<pre>
-circle(person.nose.x, person.nose.y, 10)
-</pre>
+```js
+circle(person.nose.x, person.nose.y, 10);
+```
 
 ## Documentation
 
@@ -42,7 +42,7 @@ You can also call `startBodyPose()` with no video (it will turn on the webcam fo
 
 ### Full list of `X` and `Y` simple variables you can use:
 
-<pre>
+```
 noseX
 noseY
 leftEyeX
@@ -77,11 +77,11 @@ leftAnkleX
 leftAnkleY
 rightAnkleX
 rightAnkleY
-</pre>
+```
 
 ### Here are the variables you can use with the `person` object. Each part has a `x`, `y` and `confidence` value. For instance `person.nose.x` will give you a pixel value of the x position of the nose, `person.nose.confidence` gives you a score between `0` and `1` of how confident it is of its position.
 
-<pre>
+```
 left_ankle
 left_ear
 left_elbow
@@ -99,23 +99,23 @@ right_hip
 right_knee
 right_shoulder
 right_wrist
-</pre>
+```
 
 In addition the `person` object has a `confidence` value and a `box` value. `person.confidence` returns a value between `0` and `1` of how confident the model is that a person is in frame. `person.box` is an object with `height`, `width`, `xMax`, `xMin`, `yMax` and `yMin` values.
 
 Example of using confidence to only draw a circle if a person can be seen on the camera:
 
-<pre>
- if (person.confidence > 0) {
-    circle(person.nose.x, person.nose.y, 50);
- }
-</pre>
+```js
+if (person.confidence > 0) {
+  circle(person.nose.x, person.nose.y, 50);
+}
+```
 
 Other objects:
 
-<pre>
+```
 keypoints
-</pre>
+```
 
 Keypoints is an array of all the above body parts with the same values. This array is useful if you want to loop over all parts.
 
